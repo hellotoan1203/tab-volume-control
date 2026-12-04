@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Background -->
+  <rect width="128" height="128" rx="26" fill="#1f2125"/>
+
+  <!-- Equalizer bars (bottom-aligned at y=100) -->
+  <rect x="22" y="78" width="15" height="22" rx="4" fill="#5b9cff" opacity="0.35"/>
+  <rect x="45" y="64" width="15" height="36" rx="4" fill="#5b9cff" opacity="0.55"/>
+  <rect x="68" y="50" width="15" height="50" rx="4" fill="#5b9cff" opacity="0.8"/>
+  <!-- Boost bar: extends above the 100% line -->
+  <rect x="91" y="28" width="15" height="72" rx="4" fill="#5b9cff"/>
+
+  <!-- Dashed "100%" line at top of bar 3 (y=50) -->
+  <line x1="14" y1="50" x2="114" y2="50" stroke="white" stroke-width="1.5" stroke-opacity="0.3" stroke-dasharray="5,4"/>
+</svg>

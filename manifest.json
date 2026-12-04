@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Volume Control",
+  "version": "1.1.0",
+  "description": "Control the volume of each tab independently. Right-click any page to open the slider. Settings are saved per website.",
+  "permissions": ["contextMenus", "storage", "scripting", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" },
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Tab Volume", "default_icon": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" } },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["page-hook.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}

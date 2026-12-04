@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tab Volume Control – Settings</title>
+<style>
+  body{font:14px system-ui,sans-serif;max-width:640px;margin:32px auto;padding:0 16px;color:#222}
+  table{width:100%;border-collapse:collapse;margin:12px 0}
+  td,th{padding:8px;border-bottom:1px solid #e3e3e3;text-align:left}
+  td.v{width:80px;font-variant-numeric:tabular-nums}
+  button{padding:6px 12px;border-radius:6px;border:1px solid #ccc;background:#f6f6f6;cursor:pointer}
+  .bar{display:flex;gap:8px;flex-wrap:wrap}
+  .muted{color:#777}
+</style>
+</head>
+<body>
+  <h2>Saved Volume per Website</h2>
+  <p class="muted">Data is stored in <code>chrome.storage.local</code> (inside your Chrome profile) and persists across restarts. Export as JSON to back up or transfer to another device.</p>
+  <table><thead><tr><th>Website</th><th>Volume</th><th></th></tr></thead><tbody id="list"></tbody></table>
+  <div class="bar">
+    <button id="export">⬇ Export JSON</button>
+    <button id="importBtn">⬆ Import JSON</button>
+    <input type="file" id="file" accept="application/json,.json" hidden>
+    <button id="clear">Clear All</button>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

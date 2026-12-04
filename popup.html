@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  body{width:240px;margin:0;padding:12px 14px;background:#1f2125;color:#eee;font:13px system-ui,sans-serif}
+  .site{opacity:.7;margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row{display:flex;align-items:center;gap:10px}
+  input{flex:1;accent-color:#5b9cff}
+  .pct{width:42px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+  a{color:#8ab4ff;font-size:12px;display:inline-block;margin-top:10px}
+  .na{opacity:.7}
+</style>
+</head>
+<body>
+  <div class="site" id="site"></div>
+  <div class="row" id="row">
+    <span>🔊</span><input type="range" id="r" min="0" max="300" step="1"><span class="pct" id="p"></span>
+  </div>
+  <a href="options.html" target="_blank">Manage / export / import…</a>
+  <script src="popup.js"></script>
+</body>
+</html>

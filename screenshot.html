@@ -1,0 +1,250 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Screenshot – Tab Volume Control</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    width: 1280px; height: 800px; overflow: hidden;
+    background: #0f1117;
+    font-family: system-ui, -apple-system, sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    gap: 48px;
+  }
+
+  /* ── left: hero text ── */
+  .hero {
+    flex: 0 0 420px;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #1f2125; border: 1px solid #2e3138;
+    border-radius: 20px; padding: 6px 14px;
+    color: #8ab4ff; font-size: 13px; margin-bottom: 24px;
+  }
+  .badge svg { width: 16px; height: 16px; }
+  h1 {
+    font-size: 48px; font-weight: 800; line-height: 1.1;
+    color: #fff; margin-bottom: 16px;
+  }
+  h1 span { color: #5b9cff; }
+  .sub {
+    font-size: 17px; color: #9aa0ad; line-height: 1.6; margin-bottom: 32px;
+  }
+  .features { display: flex; flex-direction: column; gap: 12px; }
+  .feat {
+    display: flex; align-items: center; gap: 10px;
+    color: #c8cdd6; font-size: 15px;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #5b9cff; flex-shrink: 0;
+  }
+
+  /* ── right: UI mockups ── */
+  .mockups {
+    position: relative;
+    flex: 0 0 560px; height: 560px;
+  }
+
+  /* floating slider (main) */
+  .slider-card {
+    position: absolute; top: 30px; left: 20px;
+    width: 260px;
+    background: #1f2125; border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.06);
+    color: #eee; font-size: 13px;
+  }
+  .s-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .s-site { opacity: .6; font-size: 12px; }
+  .s-x { opacity: .5; font-size: 15px; cursor: pointer; }
+  .s-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .s-pct { width: 44px; text-align: right; font-weight: 700; font-size: 15px; color: #5b9cff; }
+  .track {
+    flex: 1; height: 4px; background: #3a3d44; border-radius: 2px; position: relative;
+  }
+  .fill { height: 100%; border-radius: 2px; background: #5b9cff; }
+  .thumb {
+    position: absolute; top: 50%;
+    width: 14px; height: 14px; background: #fff;
+    border-radius: 50%; transform: translate(-50%, -50%);
+    box-shadow: 0 1px 4px rgba(0,0,0,.4);
+  }
+  .s-btns { display: flex; gap: 6px; }
+  .s-btn {
+    flex: 1; padding: 5px 0; border-radius: 7px;
+    border: 1px solid #3a3d44; background: #2a2d33;
+    color: #eee; font-size: 12px; text-align: center; cursor: pointer;
+  }
+  .s-btn.active { background: #3b5bbf; border-color: #5b9cff; color: #fff; }
+
+  /* boost card */
+  .boost-card {
+    position: absolute; top: 30px; right: 0px;
+    width: 220px;
+    background: #1a1f2e; border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(91,156,255,.2);
+    color: #eee; font-size: 13px;
+  }
+  .boost-label { color: #5b9cff; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+  .boost-pct { font-size: 42px; font-weight: 800; color: #fff; line-height: 1; }
+  .boost-pct span { color: #5b9cff; font-size: 24px; }
+  .boost-bar-wrap { margin-top: 12px; height: 6px; background: #2a2d33; border-radius: 3px; }
+  .boost-bar { height: 100%; width: 65%; background: linear-gradient(90deg, #5b9cff, #a78bfa); border-radius: 3px; }
+  .boost-site { margin-top: 8px; opacity: .5; font-size: 11px; }
+
+  /* options mini card */
+  .opts-card {
+    position: absolute; bottom: 20px; left: 10px; right: 10px;
+    background: #1f2125; border-radius: 12px; padding: 14px 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.06);
+    color: #eee; font-size: 12px;
+  }
+  .opts-title { font-weight: 600; font-size: 13px; margin-bottom: 10px; opacity: .9; }
+  .opts-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 0; border-bottom: 1px solid #2a2d33;
+  }
+  .opts-row:last-child { border-bottom: none; }
+  .opts-site { color: #9aa0ad; }
+  .opts-vol { font-weight: 700; }
+  .opts-vol.boost { color: #5b9cff; }
+  .opts-del { color: #5a5f6a; font-size: 11px; }
+
+  /* popup card */
+  .popup-card {
+    position: absolute; top: 170px; left: 60px;
+    width: 200px;
+    background: #1f2125; border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.07);
+    color: #eee; font-size: 12px;
+  }
+  .popup-site { opacity: .6; font-size: 11px; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .popup-row { display: flex; align-items: center; gap: 8px; }
+  .popup-track { flex: 1; height: 4px; background: #3a3d44; border-radius: 2px; position: relative; }
+  .popup-fill { height: 100%; background: #5b9cff; border-radius: 2px; }
+  .popup-thumb { position: absolute; top: 50%; width: 12px; height: 12px; background: #fff; border-radius: 50%; transform: translate(-50%, -50%); }
+  .popup-pct { font-weight: 700; font-size: 13px; width: 38px; text-align: right; }
+
+  /* context menu hint */
+  .ctx-hint {
+    position: absolute; top: 310px; right: 10px;
+    background: #252830; border-radius: 8px;
+    padding: 10px 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.06);
+    font-size: 12px; color: #9aa0ad;
+    white-space: nowrap;
+  }
+  .ctx-item { display: flex; align-items: center; gap: 8px; padding: 4px 0; color: #eee; font-size: 13px; }
+  .ctx-item.active { color: #5b9cff; }
+
+  /* decorative glow */
+  .glow {
+    position: absolute; width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(91,156,255,.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .glow1 { top: -60px; left: -40px; }
+  .glow2 { bottom: -80px; right: -60px; background: radial-gradient(circle, rgba(167,139,250,.1) 0%, transparent 70%); }
+</style>
+</head>
+<body>
+
+<!-- LEFT: hero -->
+<div class="hero">
+  <div class="badge">
+    <svg viewBox="0 0 16 16" fill="none"><path d="M3 8a5 5 0 1 1 10 0A5 5 0 0 1 3 8z" stroke="#5b9cff" stroke-width="1.5"/><path d="M8 5v6M5.5 7l2.5-2 2.5 2" stroke="#5b9cff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Chrome Extension
+  </div>
+  <h1>Tab Volume<br><span>Control</span></h1>
+  <p class="sub">Control the volume of every tab independently. Boost beyond 100% with Web Audio. Settings saved per website.</p>
+  <div class="features">
+    <div class="feat"><div class="dot"></div>Right-click any page to open the slider</div>
+    <div class="feat"><div class="dot"></div>Boost up to 300% with Web Audio</div>
+    <div class="feat"><div class="dot"></div>Volume saved automatically per website</div>
+    <div class="feat"><div class="dot"></div>Works with YouTube, Spotify, and more</div>
+    <div class="feat"><div class="dot"></div>Export &amp; import your settings as JSON</div>
+  </div>
+</div>
+
+<!-- RIGHT: mockups -->
+<div class="mockups">
+  <div class="glow glow1"></div>
+  <div class="glow glow2"></div>
+
+  <!-- Main floating slider -->
+  <div class="slider-card">
+    <div class="s-top">
+      <span class="s-site">youtube.com</span>
+      <span class="s-x">✕</span>
+    </div>
+    <div class="s-row">
+      <span>🔊</span>
+      <div class="track">
+        <div class="fill" style="width:65%"></div>
+        <div class="thumb" style="left:65%"></div>
+      </div>
+      <span class="s-pct">65%</span>
+    </div>
+    <div class="s-btns">
+      <div class="s-btn">Mute</div>
+      <div class="s-btn active">100%</div>
+      <div class="s-btn">200%</div>
+    </div>
+  </div>
+
+  <!-- Boost card -->
+  <div class="boost-card">
+    <div class="boost-label">Boosted</div>
+    <div class="boost-pct">195<span>%</span></div>
+    <div class="boost-bar-wrap"><div class="boost-bar"></div></div>
+    <div class="boost-site">spotify.com</div>
+  </div>
+
+  <!-- Popup card -->
+  <div class="popup-card">
+    <div class="popup-site">music.youtube.com</div>
+    <div class="popup-row">
+      <span>🔊</span>
+      <div class="popup-track">
+        <div class="popup-fill" style="width:40%"></div>
+        <div class="popup-thumb" style="left:40%"></div>
+      </div>
+      <span class="popup-pct">40%</span>
+    </div>
+  </div>
+
+  <!-- Context menu hint -->
+  <div class="ctx-hint">
+    <div style="font-size:11px;color:#5a5f6a;margin-bottom:6px">Right-click any page</div>
+    <div class="ctx-item active">🔊 Tab volume…</div>
+  </div>
+
+  <!-- Options mini -->
+  <div class="opts-card">
+    <div class="opts-title">Saved Volume per Website</div>
+    <div class="opts-row">
+      <span class="opts-site">spotify.com</span>
+      <span class="opts-vol boost">195%</span>
+      <span class="opts-del">Delete</span>
+    </div>
+    <div class="opts-row">
+      <span class="opts-site">youtube.com</span>
+      <span class="opts-vol">65%</span>
+      <span class="opts-del">Delete</span>
+    </div>
+    <div class="opts-row">
+      <span class="opts-site">twitch.tv</span>
+      <span class="opts-vol">30%</span>
+      <span class="opts-del">Delete</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
