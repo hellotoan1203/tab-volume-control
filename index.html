@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy – Tab Volume Control</title>
+<style>
+  body { max-width: 680px; margin: 48px auto; padding: 0 20px; font: 16px/1.7 system-ui, sans-serif; color: #222; }
+  h1 { font-size: 26px; margin-bottom: 4px; }
+  .meta { color: #888; font-size: 14px; margin-bottom: 32px; }
+  h2 { font-size: 17px; margin-top: 32px; }
+  p, ul { margin: 8px 0; }
+  ul { padding-left: 20px; }
+  a { color: #1a6cff; }
+</style>
+</head>
+<body>
+
+<h1>Privacy Policy</h1>
+<p class="meta">Tab Volume Control &mdash; Last updated: December 2025</p>
+
+<h2>Overview</h2>
+<p>Tab Volume Control is a browser extension that lets you control the volume of each website independently. This policy explains how the extension handles your data.</p>
+
+<h2>Data We Collect</h2>
+<p><strong>We collect no personal data.</strong> The extension does not collect, transmit, or share any information about you or your browsing activity.</p>
+
+<h2>Local Storage</h2>
+<p>The extension saves your volume preferences (hostname + volume level) using <code>chrome.storage.local</code>. This data:</p>
+<ul>
+  <li>Is stored only on your device, inside your Chrome profile</li>
+  <li>Is never sent to any server or third party</li>
+  <li>Can be exported, imported, or deleted at any time from the extension's settings page</li>
+</ul>
+
+<h2>Permissions Explained</h2>
+<ul>
+  <li><strong>contextMenus</strong> &mdash; Adds a "Tab volume…" item to the right-click menu</li>
+  <li><strong>storage</strong> &mdash; Saves volume preferences locally on your device</li>
+  <li><strong>scripting</strong> &mdash; Injects audio control scripts into pages so volume can be adjusted</li>
+  <li><strong>tabs</strong> &mdash; Reads the current tab's URL to look up its saved volume setting</li>
+  <li><strong>host permissions (&lt;all_urls&gt;)</strong> &mdash; Required to apply volume settings on all websites; only the hostname is used</li>
+</ul>
+
+<h2>Third Parties</h2>
+<p>The extension does not use any analytics, tracking, or advertising services. No data is shared with any third party.</p>
+
+<h2>Changes to This Policy</h2>
+<p>If this policy is updated, the new version will be published at the same URL with an updated date.</p>
+
+<h2>Contact</h2>
+<p>If you have any questions, please open an issue on the extension's support page via the Chrome Web Store.</p>
+
+</body>
+</html>
