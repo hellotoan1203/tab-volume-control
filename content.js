@@ -10,11 +10,20 @@
     document.dispatchEvent(new CustomEvent('tabvol:set', { detail: v }));
   }
 
-  // Load saved volume for this site as soon as the page starts
-  chrome.runtime.sendMessage({ type: 'get', isTop }, (res) => {
-    if (chrome.runtime.lastError) return;
-    if (res && typeof res.volume === 'number') applyToPage(res.volume);
-  });
+  // Load saved volume for this site as soon as the page starts (with retry)
+  function fetchAndApply(retries) {
+    chrome.runtime.sendMessage({ type: 'get', isTop }, (res) => {
+      if (chrome.runtime.lastError) {
+        if (retries > 0) setTimeout(() => fetchAndApply(retries - 1), 150);
+        return;
+      }
+      if (res && typeof res.volume === 'number') {
+        try { sessionStorage.setItem('__tabvol__', String(res.volume)); } catch (_) {}
+        applyToPage(res.volume);
+      }
+    });
+  }
+  fetchAndApply(3);
 
   if (isTop) {
     document.addEventListener('contextmenu', (e) => {

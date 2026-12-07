@@ -8,6 +8,12 @@
   let origMES = null;
   let _autoCtx = null;
 
+  // Apply cached volume immediately (before the async message round-trip)
+  try {
+    const cached = sessionStorage.getItem('__tabvol__');
+    if (cached !== null) factor = Math.min(3, Math.max(0, Number(cached)));
+  } catch (_) {}
+
   // ---------- <video> / <audio> ----------
   const volDesc = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'volume');
   const intended = new WeakMap();   // element -> volume the page wants (0..1)
@@ -136,5 +142,8 @@
     if (!(v >= 0 && v <= 3)) return;
     factor = v;
     applyAll();
+    // Re-apply for lazy-loaded players / iframes that initialise after the event
+    setTimeout(applyAll, 800);
+    setTimeout(applyAll, 3000);
   });
 })();
