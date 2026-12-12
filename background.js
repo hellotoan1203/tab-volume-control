@@ -95,6 +95,15 @@ function setBadge(tabId, v) {
   chrome.action.setBadgeBackgroundColor({ tabId, color: v === 0 ? '#c0392b' : '#3b6fd8' });
 }
 
+// Set badge whenever a tab navigates to a new URL (fixes badge not showing on new tabs)
+chrome.tabs.onUpdated.addListener(async (tabId, changeInfo) => {
+  if (!changeInfo.url) return;
+  const host = hostOf(changeInfo.url);
+  if (!host) return;
+  const v = await getVolume(host);
+  setBadge(tabId, v);
+});
+
 // Push a volume to every frame of every open tab on that site
 async function broadcast(host, v) {
   const tabs = await chrome.tabs.query({});
