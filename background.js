@@ -54,11 +54,26 @@ async function migrateKeys() {
     merged[r] = r in merged ? Math.min(merged[r], v) : v;
   }
   await chrome.storage.local.set({ volumes: merged });
+  await trySyncSave(merged);
+}
+
+const SYNC_DOMAIN_LIMIT = 100;
+
+async function trySyncSave(volumes) {
+  try {
+    const keys = Object.keys(volumes);
+    const syncVols = keys.length <= SYNC_DOMAIN_LIMIT
+      ? volumes
+      : Object.fromEntries(keys.slice(0, SYNC_DOMAIN_LIMIT).map(k => [k, volumes[k]]));
+    await chrome.storage.sync.set({ volumes: syncVols });
+  } catch (_) {}
 }
 
 async function getVolumes() {
-  const { volumes = {} } = await chrome.storage.local.get('volumes');
-  return volumes;
+  const { volumes: syncVols } = await chrome.storage.sync.get('volumes');
+  if (syncVols && Object.keys(syncVols).length > 0) return syncVols;
+  const { volumes: localVols = {} } = await chrome.storage.local.get('volumes');
+  return localVols;
 }
 
 async function getVolume(host) {
@@ -72,6 +87,7 @@ async function saveVolume(host, v) {
   const volumes = await getVolumes();
   if (v === 1) delete volumes[host]; else volumes[host] = v;
   await chrome.storage.local.set({ volumes });
+  await trySyncSave(volumes);
 }
 
 function setBadge(tabId, v) {
